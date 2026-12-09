@@ -1,0 +1,10 @@
+[project]
+name = "langchain-pipeline"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+# Runtime dependencies remain pinned in requirements.txt. That legacy lock set
+# currently contains conflicting constraints (langchain-community 0.3.24 and
+# numpy 1.26.4), so do not silently rewrite or upgrade it during test setup.
