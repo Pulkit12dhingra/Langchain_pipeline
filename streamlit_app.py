@@ -7,6 +7,7 @@ torch.classes.__path__ = []
 
 import streamlit as st
 import warnings
+from chat_safety import escape_chat_text
 from langchain_core._api import LangChainDeprecationWarning
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 warnings.filterwarnings("ignore", category=FutureWarning)
@@ -151,6 +152,6 @@ if user_input:
 # Display chat history
 st.markdown("<div class='chat-container'>", unsafe_allow_html=True)
 for q, a in st.session_state.chat_history:
-    st.markdown(f"<div class='message user'><strong>You:</strong><br>{q}</div>", unsafe_allow_html=True)
-    st.markdown(f"<div class='message bot'><strong>Bot:</strong><br>{a}</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='message user'><strong>You:</strong><br>{escape_chat_text(q)}</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='message bot'><strong>Bot:</strong><br>{escape_chat_text(a)}</div>", unsafe_allow_html=True)
 st.markdown("</div>", unsafe_allow_html=True)
